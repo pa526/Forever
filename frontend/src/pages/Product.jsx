@@ -3,12 +3,13 @@ import { useContext, useEffect, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
 import RelatedProduct from "../components/RelatedProduct";
+import Loader from "../components/Loader";
 
 
 const Product = () => {
 
   const {productId} = useParams();
-  const {products, currency, addToCart} = useContext(ShopContext);
+  const {products, productsLoading, currency, addToCart} = useContext(ShopContext);
   const [productData, setProductData] = useState(false);
   const [image, setImage] = useState('');
   const [size, setSize] = useState('');
@@ -94,7 +95,7 @@ const Product = () => {
       <RelatedProduct category={productData.category} subCategory={productData.subCategory}/>
 
     </div>
-  ) : <div className="opacity-0"></div>
+  ) : productsLoading ? <Loader text="Loading product..." /> : <div className="opacity-0"></div>
 }
 
 export default Product

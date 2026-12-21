@@ -15,6 +15,7 @@ const ShopContextProvider = (props) => {
     const [showSearch, setShowSearch] = useState(false);
     const [cartItems, setCartItems] = useState({});
     const [products, setProducts] = useState([]);
+    const [productsLoading, setProductsLoading] = useState(true);
     const [token, setToken] = useState('');
     const navigate = useNavigate();
 
@@ -119,6 +120,7 @@ const ShopContextProvider = (props) => {
             console.log(err);
             toast.error(err.message);
         }
+        setProductsLoading(false);
     }
 
     const getUserCart = async(token) => {
@@ -145,7 +147,7 @@ const ShopContextProvider = (props) => {
     }, []);
 
     const value = {
-        products, currency, delivery_fee, search, setSearch, showSearch, 
+        products, productsLoading, currency, delivery_fee, search, setSearch, showSearch, 
         setShowSearch, cartItems, setCartItems, addToCart, getCartCount, updateQuantity, 
         getCartAmount, navigate, backendUrl, token, setToken
     }

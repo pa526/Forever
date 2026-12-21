@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import { ShopContext } from "../context/ShopContext";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { Spinner } from "../components/Loader";
 
 
 const Login = () => {
@@ -12,9 +13,11 @@ const Login = () => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [email, setEmail] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const onSubmitHandler = async(e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       if(currState === 'Sign Up') {
         const response = await axios.post(backendUrl + '/api/user/register', {name, email, password});
@@ -39,6 +42,7 @@ const Login = () => {
       console.log(err);
       toast.error(err.message);
     }
+    setLoading(false);
   }
 
   useEffect(() => {
@@ -64,7 +68,10 @@ const Login = () => {
           : <p onClick={() => setCurrState('Login')} className="cursor-pointer">Login Here</p>
         }
       </div>
-      <button className="bg-black text-white font-light px-8 py-2 mt-4">{currState === 'Login' ? 'Sign In' : 'Sign Up'}</button>
+      <button disabled={loading} className="inline-flex items-center gap-2 bg-black text-white font-light px-8 py-2 mt-4 disabled:opacity-70 disabled:cursor-not-allowed">
+        {loading && <Spinner/>}
+        {currState === 'Login' ? 'Sign In' : 'Sign Up'}
+      </button>
     </form>
   )
 }

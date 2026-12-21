@@ -3,13 +3,13 @@ import { ShopContext } from "../context/ShopContext"
 import { useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
 import axios from "axios";
-import { backendUrl } from "../../../admin/src/App";
+import Loader from "../components/Loader";
 import { toast } from "react-toastify";
 
 
 const Verify = () => {
 
-    const {navigate, token, setCartItems} = useContext(ShopContext);
+    const {navigate, token, setCartItems, backendUrl} = useContext(ShopContext);
     const [searchParams, setSearchParams] = useSearchParams();
 
     const success = searchParams.get('success');
@@ -31,6 +31,7 @@ const Verify = () => {
         } catch(err) {
             console.log(err);
             toast.error(err.message);
+            navigate('/cart');
         }
     }
 
@@ -38,11 +39,7 @@ const Verify = () => {
         verifyPayment();
     }, [token]);
 
-  return (
-    <div>
-        
-    </div>
-  )
+  return <Loader text="Verifying your payment..." />
 }
 
 export default Verify

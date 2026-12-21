@@ -2,6 +2,7 @@ import { useContext, useState, useEffect } from "react"
 import { ShopContext } from "../context/ShopContext"
 import Title from "../components/Title";
 import axios from "axios";
+import Loader, { Spinner } from "../components/Loader";
 
 
 const Orders = () => {
@@ -9,13 +10,16 @@ const Orders = () => {
   const {backendUrl, token, currency} = useContext(ShopContext);
 
   const [orderData, setOrderData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const loadOrderData = async() => {
     try {
       if(!token) {
+        setLoading(false);
         return null;
       }
 
+      setLoading(true);
       const response = await axios.post(backendUrl + '/api/order/userorders', {}, {headers: {token}});
       if(response.data.success) {
         let allOrdersItem = [];
@@ -34,6 +38,7 @@ const Orders = () => {
     } catch(err) {
       console.log(err);
     }
+    setLoading(false);
   }
 
   useEffect(() => {
@@ -47,6 +52,7 @@ const Orders = () => {
       </div>
 
       <div>
+        {loading && orderData.length === 0 && <Loader text="Loading your orders..." />}
         {
           orderData.map((item, index) => (
             <div key={index} className="py-4 border-t border-b border-gray-200 text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4"> 
@@ -68,7 +74,10 @@ const Orders = () => {
                   <p className="min-w-2 h-2 rounded-full bg-green-500"></p>
                   <p className="text-sm md:text-base">{item.status}</p>
                 </div>
-                <button onClick={loadOrderData} className="border border-gray-200 px-4 py-2 text-sm font-medium cursor-pointer">Track Order</button>
+                <button onClick={loadOrderData} disabled={loading} className="inline-flex items-center gap-2 border border-gray-200 px-4 py-2 text-sm font-medium cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                  {loading && <Spinner/>}
+                  Track Order
+                </button>
               </div>
 
             </div>
