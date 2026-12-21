@@ -3,6 +3,7 @@ import { assets } from "../assets/assets"
 import axios from "axios";
 import { backendUrl } from "../App";
 import { toast } from "react-toastify";
+import { Spinner } from "../components/Loader";
 
 
 const Add = ({token}) => {
@@ -19,9 +20,11 @@ const Add = ({token}) => {
   const [subCategory, setSubCategory] = useState("Topwear");
   const [bestSellar, setBestSellar] = useState(false);
   const [sizes, setSizes] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const formData = new FormData();
 
@@ -57,6 +60,7 @@ const Add = ({token}) => {
       console.log(err);
       toast.error(err.message);
     }
+    setLoading(false);
   }
 
   return (
@@ -148,7 +152,10 @@ const Add = ({token}) => {
           <label className="cursor-pointer" htmlFor="bestsellar">Add to bestsellar</label>
         </div>
 
-        <button type="submit" className="w-28 py-3 mt-4 bg-black text-white">ADD</button>
+        <button type="submit" disabled={loading} className="min-w-28 px-4 inline-flex items-center justify-center gap-2 py-3 mt-4 bg-black text-white disabled:opacity-70 disabled:cursor-not-allowed">
+          {loading && <Spinner/>}
+          {loading ? 'ADDING...' : 'ADD'}
+        </button>
     </form>
   )
 }

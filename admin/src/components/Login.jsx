@@ -2,16 +2,19 @@ import { useState } from "react";
 import axios from 'axios';
 import {backendUrl} from '../App';
 import { toast } from "react-toastify";
+import { Spinner } from "./Loader";
 
 
 function Login({setToken}) {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [loading, setLoading] = useState(false);
 
     const onSubmitHandler = async(e) => {
         try {
             e.preventDefault();
+            setLoading(true);
             const response = await axios.post(backendUrl + '/api/user/admin', {email, password});
             if(response.data.success) {
                 setToken(response.data.token);
@@ -23,6 +26,7 @@ function Login({setToken}) {
             console.log(err);
             toast.error(err.message);
         }
+        setLoading(false);
     }
 
   return (
@@ -39,7 +43,10 @@ function Login({setToken}) {
                     <p className="text-sm font-medium text-gray-700 mb-2">Password</p>
                     <input onChange={(e) => setPassword(e.target.value)} value={password} className="rounded-md w-full px-3 py-2 border border-gray-300 outline-none" type="password" placeholder="Enter your password" required />
                 </div>
-                <button className="mt-2 w-full py-2 px-4 rounded-md text-white bg-black" type="submit">Login</button>
+                <button disabled={loading} className="mt-2 w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-md text-white bg-black disabled:opacity-70 disabled:cursor-not-allowed" type="submit">
+                    {loading && <Spinner/>}
+                    Login
+                </button>
             </form>
         </div>
     </div>

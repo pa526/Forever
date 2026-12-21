@@ -3,10 +3,13 @@ import { useState } from "react"
 import { backendUrl, currency } from "../App";
 import axios from "axios";
 import { toast } from "react-toastify";
+import Loader, { Spinner } from "../components/Loader";
 
 const List = ({token}) => {
 
   const [list, setList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [removingId, setRemovingId] = useState(null);
 
   const fetchList = async() => {
     try {
@@ -22,9 +25,12 @@ const List = ({token}) => {
       console.log(err);
       toast.error(err.message);
     }
+    setLoading(false);
   }
 
   const removeProduct = async(id) => {
+    if(removingId) return;
+    setRemovingId(id);
     try {
       const response = await axios.post(backendUrl + '/api/product/remove', {id}, {headers: {token}});
 
@@ -38,6 +44,7 @@ const List = ({token}) => {
       console.log(err);
       toast.error(err.message);
     }
+    setRemovingId(null);
   }
 
   useEffect(() => {
@@ -59,6 +66,7 @@ const List = ({token}) => {
         </div>
 
         {/*-----------------Product List-------------------*/}
+        {loading && <Loader text="Loading products..." />}
 
         {
           list.map((item, index) => (
@@ -67,7 +75,9 @@ const List = ({token}) => {
               <p>{item.name}</p>
               <p>{item.category}</p>
               <p>{currency}{item.price}</p>
-              <p onClick={() => removeProduct(item._id)} className="text-right md:text-center cursor-pointer text-lg">X</p>
+              {removingId === item._id
+                ? <p className="flex justify-end md:justify-center"><Spinner/></p>
+                : <p onClick={() => removeProduct(item._id)} className="text-right md:text-center cursor-pointer text-lg">X</p>}
             </div>
           ))
         }
