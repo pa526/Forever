@@ -4,9 +4,12 @@ import { backendUrl, currency } from "../App";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 import { assets } from "../assets/assets";
+import Loader from "../components/Loader";
 
 const Orders = ({ token }) => {
   const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [updatingId, setUpdatingId] = useState(null);
 
   const fetchAllOrders = async () => {
     if (!token) {
@@ -27,9 +30,11 @@ const Orders = ({ token }) => {
     } catch (err) {
       toast.error(err.message);
     }
+    setLoading(false);
   };
 
   const statusHandler = async(event, orderId) => {
+    setUpdatingId(orderId);
     try {
       const response = await axios.post(backendUrl + '/api/order/status', {orderId, status: event.target.value}, {headers: {token}});
       if(response.data.success) {
@@ -39,6 +44,7 @@ const Orders = ({ token }) => {
       console.log(err);
       toast.error(err.message);
     }
+    setUpdatingId(null);
   }
 
   useEffect(() => {
@@ -52,6 +58,7 @@ const Orders = ({ token }) => {
       <h3>Order Page</h3>
 
       <div>
+        {loading && <Loader text="Loading orders..." />}
         {orders.map((order, index) => (
           <div key={index} className="grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-3 items-start border-2 border-gray-200 p-5 md:p-8 md:my-4 text-xs sm:text-sm text-gray-700">
             <img className="w-12" src={assets.parcel_icon} alt="" />
@@ -98,7 +105,7 @@ const Orders = ({ token }) => {
 
             <p className="text-sm sm:text-[15px]">{currency} {order.amount}</p>
 
-            <select onChange={(e) => statusHandler(e, order._id)} value={order.status} className="p-2 font-semibold">
+            <select onChange={(e) => statusHandler(e, order._id)} value={order.status} disabled={updatingId === order._id} className="p-2 font-semibold disabled:opacity-50 disabled:cursor-wait">
               <option value="Order Placed">Order Placed</option>
               <option value="Packing">Packing</option>
               <option value="Shipped">Shipped</option>

@@ -64,10 +64,10 @@ export const Navbar = () => {
 
         <div className={`absolute top-0 right-0 bottom-0 overflow-hidden bg-white transition-all ${visible ? 'w-full' : 'w-0'}`}>
             <div className='flex flex-col text-gray-600'>
-                <div onClick={() => setVisible(false)} className='flex items-center gap-4 p-3 cursor-pointer'>
-                    <img className='h-4 rotate-100' src={assets.dropdown_icon}/>
-                    <p>Back</p>
-                </div>
+                <button type='button' onClick={() => setVisible(false)} className='flex items-center gap-4 p-3 cursor-pointer text-left'>
+                    <img className='h-4 rotate-100' src={assets.dropdown_icon} alt=''/>
+                    <span>Back</span>
+                </button>
                 <NavLink onClick={() => setVisible(false)} to='/' className='py-2 pl-6 border'>HOME</NavLink>
                 <NavLink onClick={() => setVisible(false)} to='/collection' className='py-2 pl-6 border'>COLLECTION</NavLink>
                 <NavLink onClick={() => setVisible(false)} to='/about' className='py-2 pl-6 border'>ABOUT</NavLink>

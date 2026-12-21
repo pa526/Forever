@@ -2,10 +2,11 @@ import { useContext, useEffect, useState } from "react"
 import { ShopContext } from "../context/ShopContext"
 import Title from "./Title";
 import ProductItem from "./ProductItem";
+import Loader from "./Loader";
 
 function Bestsellar() {
 
-    const {products} = useContext(ShopContext);
+    const {products, productsLoading} = useContext(ShopContext);
     const [bestSeller, setBestSeller] = useState([]);
 
     useEffect(() => {
@@ -22,6 +23,7 @@ function Bestsellar() {
             </p>
         </div>
 
+        {productsLoading && <Loader text="Loading products..." />}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6">
             {
                 bestSeller.map((item, index) => (
