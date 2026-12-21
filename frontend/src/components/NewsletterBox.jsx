@@ -13,7 +13,7 @@ const NewsletterBox = () => {
             Join our newsletter to receive updates on new arrivals, special offers and more.
         </p>
         <form onSubmit={onSubmitHandler} className="w-full sm:w-1/2 flex items-center gap-3 mx-auto my-6 border pl-3 border-gray-200">
-            <input type="email" placeholder="Enter your email" className="w-full sm:flex-1 outline-none" required/>
+            <input type="email" placeholder="Enter your email" className="w-full sm:flex-1 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" required/>
             <button type="submit" className="bg-black text-white text-xs px-10 py-4"> SUBSCRIBE</button>
         </form>
     </div>

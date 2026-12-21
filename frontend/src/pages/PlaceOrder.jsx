@@ -169,18 +169,18 @@ const PlaceOrder = () => {
 
             {/*------------------Payment Method <Selection-----------------------></Selection----------------------->*/}
             <div className="flex gap-3 flex-col lg:flex-row">
-              <div onClick={() => setMethod('stripe')} className="flex items-center gap-3 border border-gray-200 p-2 px-3 cursor-pointer">
-                <p className={`min-w-3 h-3.5 border border-gray-200 rounded-full ${method === 'stripe' ? 'bg-green-400' : ''}`}></p>
+              <button type="button" aria-label="Stripe" aria-pressed={method === 'stripe'} onClick={() => setMethod('stripe')} className="flex items-center gap-3 border border-gray-200 p-2 px-3 cursor-pointer">
+                <span className={`block min-w-3 h-3.5 border border-gray-200 rounded-full ${method === 'stripe' ? 'bg-green-400' : ''}`}></span>
                 <img src={assets.stripe_logo} alt="" className="h-5 mx-4"/>
-              </div>
-              <div onClick={() => setMethod('razorpay')} className="flex items-center gap-3 border border-gray-200 p-2 px-3 cursor-pointer">
-                <p className={`min-w-3 h-3.5 border border-gray-200 rounded-full ${method === 'razorpay' ? 'bg-green-400' : ''}`}></p>
+              </button>
+              <button type="button" aria-label="Razorpay" aria-pressed={method === 'razorpay'} onClick={() => setMethod('razorpay')} className="flex items-center gap-3 border border-gray-200 p-2 px-3 cursor-pointer">
+                <span className={`block min-w-3 h-3.5 border border-gray-200 rounded-full ${method === 'razorpay' ? 'bg-green-400' : ''}`}></span>
                 <img src={assets.razorpay_logo} alt="" className="h-5 mx-4"/>
-              </div>
-              <div onClick={() => setMethod('cod')} className="flex items-center gap-3 border border-gray-200 p-2 px-3 cursor-pointer">
-                <p className={`min-w-3 h-3.5 border border-gray-200 rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></p>
-                <p className="text-gray-500 text-sm font-medium mx-4">CASH ON DELIVERY</p>
-              </div>
+              </button>
+              <button type="button" aria-pressed={method === 'cod'} onClick={() => setMethod('cod')} className="flex items-center gap-3 border border-gray-200 p-2 px-3 cursor-pointer">
+                <span className={`block min-w-3 h-3.5 border border-gray-200 rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></span>
+                <span className="text-gray-500 text-sm font-medium mx-4">CASH ON DELIVERY</span>
+              </button>
             </div>
 
             <div className="w-full text-end mt-8">
